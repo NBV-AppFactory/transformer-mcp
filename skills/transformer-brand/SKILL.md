@@ -45,9 +45,8 @@ the post. Sending is free: the brand's saved card is charged only when a creator
 
 ## Before the first send
 
-Two things a person has to do in the browser, once. The API tells you when they're missing; give the user the link
-from the error and wait:
-- `409 brand_x_required` (with `connectUrl`): connect the brand's X account. Offers reach creators as a DM from it.
+A person adds a card once in the browser. The API tells you when it is missing; give the user the link from the error and wait. Connecting the brand's X account is optional.
+- Connecting the brand's X account is optional. When it is connected, creators who are not on Transformer also get the offer as a DM from that account. Without it, they get the offer as a DM from @Transformer_gg on the brand's behalf, naming the brand, plus the invite email where we have an address. A creator we cannot DM or email needs the brand's own X.
 - `409 card_required` (with `setupUrl`): add a card. Nothing is charged until a creator accepts.
 
 ## Find creators
