@@ -36,6 +36,10 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [Check any X handle](https://transformer.gg/value): enter a handle to see its creator score and Transformer's estimated rate for one sponsored X post, shown as a range.
 - Free MCP tool: get_influencer_value {handle} at https://transformer.gg/mcp/public needs no API key (rate-limited); signed-in agents have it on https://transformer.gg/mcp too. It returns the same rate range, usual price and method line as the page, with a link.
 
+## State of the network
+
+- [State of the network](https://transformer.gg/state-of-the-network) ([Markdown](https://transformer.gg/state-of-the-network.md)): Transformer's creator network in numbers, refreshed hourly: X creators indexed, creators who meet our bar, creators on Transformer, active creators, categories, weekly growth since launch, audience quality (median followers, engagement and views by follower band, and the share of sampled followers that look real), and median prices by follower band, with creator-set rates kept apart from Transformer's estimates. Aggregates only, each with how it's measured.
+
 ## For brands
 
 - Who it's for: brands that want sponsored posts from X creators in tech, AI, dev tools, SaaS, crypto and finance, and the agents running their growth. Free to join and to send offers; no subscription and no minimum offer; Transformer keeps 20% of each payout.
@@ -46,6 +50,13 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - Browse creators by niche: [Creators by creator score](https://transformer.gg/value/creators).
 - First campaign: [How to run an influencer campaign on X](https://transformer.gg/blog/how-to-run-an-influencer-campaign-on-x).
 
+## What's new
+
+- [What's new](https://transformer.gg/whats-new.md): every shipped feature, newest first
+- [Add a card when you send](https://transformer.gg/whats-new/add-a-card-when-you-send.md): A brand can write the whole offer first. If the account has no card yet, Send asks for one, and that same click sends the offer.
+- [Connect your brand's LinkedIn](https://transformer.gg/whats-new/connect-brand-social-accounts.md): Connect your brand's LinkedIn so creators see who's sending the offer. Instagram, Threads and YouTube show in review.
+- [Send one brief to many creators](https://transformer.gg/whats-new/send-a-batch.md): From the brand home, + New then Batch sends one brief to many creators. Each creator gets their own offer at the price you set.
+- [Share a review](https://transformer.gg/whats-new/share-a-review.md): A review of 3, 4, or 5 stars puts share buttons at the bottom of the review email, under the main button.
 
 ## Docs
 
@@ -67,6 +78,7 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## Articles
 
 - [Blog](https://transformer.gg/blog): influencer marketing, explained (RSS: https://transformer.gg/blog/rss.xml; every article also has a .md version)
+- [UGC agency vs marketplace: what an agency does, what it costs, and when to hire one](https://transformer.gg/blog/ugc-agency-vs-marketplace.md): A UGC agency recruits, briefs and manages creators for a retainer or a markup
 - [How to Run a Creator Agency on Transformer.gg](https://transformer.gg/blog/creator-agency-guide-transformer.md): Step-by-step playbook for talent managers and creator agencies on Transformer.gg
 - [Creator Agency Accounting: Separate Ledgers, Commission Splits, and Payouts](https://transformer.gg/blog/creator-agency-accounting-and-payout-splits.md): How creator agencies handle accounting across multiple talent
 - [How to Start a Creator Management Agency for X and LinkedIn Creators](https://transformer.gg/blog/how-to-start-a-creator-management-agency-on-x.md): Practical guide to starting a creator management agency for X and LinkedIn creators
@@ -88,7 +100,7 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [How much do influencer marketing platforms cost? Cheapest options, pricing models, and CPM vs flat fee](https://transformer.gg/blog/influencer-marketing-platform-cost.md): Influencer marketing platforms charge $0 to tens of thousands a year
 - [How accurate are influencer rate calculators? What they measure, what they miss, and how to use one](https://transformer.gg/blog/how-accurate-are-influencer-rate-calculators.md): An influencer rate calculator gives a starting range, not a price, and it's only as good as its inputs
 - [What is a brand ambassador? How they're paid, and how they differ from influencers and affiliates](https://transformer.gg/blog/what-is-a-brand-ambassador.md): A brand ambassador represents one brand over months or years, not a single campaign
-- [What engagement rate should brands expect? Benchmarks by creator tier](https://transformer.gg/blog/what-is-a-good-engagement-rate.md): Brands should expect higher engagement from smaller creators
+- [What is a good engagement rate for influencers? 2026 benchmarks by tier](https://transformer.gg/blog/what-is-a-good-engagement-rate.md): A good engagement rate is at or above the median for that creator's follower tier
 - [Which influencer niches pay the most? CPM by niche, and the most common niches](https://transformer.gg/blog/influencer-niches-that-pay-most.md): Finance, crypto, AI, software and B2B pay creators the most per view
 - [How to choose a creator marketing agency: cost, pricing models, questions to ask, and when to go direct](https://transformer.gg/blog/how-to-choose-a-creator-marketing-agency.md): How much an influencer marketing agency costs in 2026…
 - [How do brand deals work? From the first offer to getting paid](https://transformer.gg/blog/how-brand-deals-work.md): A brand deal is a paid agreement for a creator to post about a brand
