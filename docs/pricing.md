@@ -16,8 +16,6 @@ Platform fee (20% of brand total) $50.00
 
 Brand pays for one sponsored post $250.00
 
-optional sales commission tracked per conversion via tf_click
-
 ## Included at no cost
 
 No subscriptions, seats or API fees, whether a person or an agent does the work.
