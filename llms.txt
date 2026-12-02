@@ -36,6 +36,10 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [Check any X handle](https://transformer.gg/value): enter a handle to see its creator score and Transformer's estimated rate for one sponsored X post, shown as a range.
 - Free MCP tool: get_influencer_value {handle} at https://transformer.gg/mcp/public needs no API key (rate-limited); signed-in agents have it on https://transformer.gg/mcp too. It returns the same rate range, usual price and method line as the page, with a link.
 
+## Creators by category
+
+- [Creator categories (Markdown)](https://transformer.gg/creators/categories.md): Transformer's creators on X by topic, each page with its creator count, median followers, engagement and views, and price ranges that keep creator-set rates apart from Transformer's estimates. Each category page is at https://transformer.gg/creators/<category>, with a Markdown version at https://transformer.gg/creators/<category>.md. Creators who haven't joined are marked and shown with an estimate, not a price.
+
 ## State of the network
 
 - [State of the network](https://transformer.gg/state-of-the-network) ([Markdown](https://transformer.gg/state-of-the-network.md)): Transformer's creator network in numbers, refreshed hourly: X creators indexed, creators who meet our bar, creators on Transformer, active creators, categories, weekly growth since launch, audience quality (median followers, engagement and views by follower band, and the share of sampled followers that look real), and median prices by follower band, with creator-set rates kept apart from Transformer's estimates. Aggregates only, each with how it's measured.
@@ -53,9 +57,10 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## What's new
 
 - [What's new](https://transformer.gg/whats-new.md): every shipped feature, newest first
+- [Browse creators by category](https://transformer.gg/whats-new/creator-categories.md): Nine public pages list creators on X by topic, from developer tools to fintech, with the median audience, engagement, views and rates for each.
 - [Add a card when you send](https://transformer.gg/whats-new/add-a-card-when-you-send.md): A brand can write the whole offer first. If the account has no card yet, Send asks for one, and that same click sends the offer.
 - [Connect your brand's LinkedIn](https://transformer.gg/whats-new/connect-brand-social-accounts.md): Connect your brand's LinkedIn so creators see who's sending the offer. Instagram, Threads and YouTube show in review.
-- [Send one brief to many creators](https://transformer.gg/whats-new/send-a-batch.md): From the brand home, + New then Batch sends one brief to many creators. Each creator gets their own offer at the price you set.
+- [Send one post to many creators](https://transformer.gg/whats-new/send-a-batch.md): From the brand home, + New then Batch sends one X post to many creators. Each creator gets their own offer at the price you set, with the post ready to publish.
 - [Share a review](https://transformer.gg/whats-new/share-a-review.md): A review of 3, 4, or 5 stars puts share buttons at the bottom of the review email, under the main button.
 
 ## Docs
@@ -87,7 +92,7 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [How creators vet brand deals: does this brand fit your niche?](https://transformer.gg/blog/how-creators-vet-brand-deals.md): A brand fits your niche when your followers would actually buy what it sells and you'd use it yourself
 - [Why creators ignore brand collaboration requests (and how to get a reply)](https://transformer.gg/blog/why-creators-ignore-brand-requests.md): Creators ignore brand requests that don't name a price
 - [Transformer.gg is live on Product Hunt](https://transformer.gg/blog/product-hunt-launch.md): Transformer.gg launched on Product Hunt on Sunday, November 15, 2026, as "The agentic influencer…
-- [Which brands sponsor X creators (November 2026)](https://transformer.gg/blog/which-brands-sponsor-x-creators.md): In the last 90 days, 221 brands sponsored 736 X creators in 1,368 disclosed posts, led by AI, crypto and…
+- [Which brands sponsor X creators (December 2026)](https://transformer.gg/blog/which-brands-sponsor-x-creators.md): In the last 90 days, 268 brands sponsored 1,146 X creators in 2,430 disclosed posts, led by AI, crypto and…
 - [How does a small account get visibility on X? What the algorithm rewards, and what to do this week](https://transformer.gg/blog/how-to-get-visibility-on-x-small-account.md): A small account grows on X by being useful in conversations that are already getting attention, posting…
 - [What to post on X when you have few followers: 8 post types that get replies](https://transformer.gg/blog/what-to-post-on-x-with-few-followers.md): With few followers, post things that are useful on their own and invite a reply
 - [How often should you post on X, and when? Frequency and best times from 2026 data](https://transformer.gg/blog/how-often-to-post-on-x-and-best-times.md): Published guidance puts X at about 2–5 posts a day, and consistency matters more than volume
@@ -97,7 +102,7 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [How to turn your X analytics into brand deals: the stats brands ask for, and how engagement sets your price](https://transformer.gg/blog/x-analytics-for-brand-deals.md): Brands judge a creator on reach, engagement and audience
 - [How does a creator marketplace work? Who can join, matching, offers, payment and fees](https://transformer.gg/blog/how-does-a-creator-marketplace-work.md): A creator marketplace connects creators with brands for paid posts per deal
 - [Sponsored posts on X: the 2026 data from 309,000 accounts and 23,000 paid-partnership posts](https://transformer.gg/blog/sponsored-posts-on-x-2026-data.md): How many X creators do sponsored posts, how their reach and engagement change with size, and how fast X's…
-- [How much do influencer marketing platforms cost? Cheapest options, pricing models, and CPM vs flat fee](https://transformer.gg/blog/influencer-marketing-platform-cost.md): Influencer marketing platforms charge $0 to tens of thousands a year
+- [How much do influencer marketing platforms cost? Cheapest options, pricing models, and CPM vs flat fee](https://transformer.gg/blog/influencer-marketing-platform-cost.md): Influencer marketing platforms charge $0 to tens of thousands a year, and enterprise tools usually need an…
 - [How accurate are influencer rate calculators? What they measure, what they miss, and how to use one](https://transformer.gg/blog/how-accurate-are-influencer-rate-calculators.md): An influencer rate calculator gives a starting range, not a price, and it's only as good as its inputs
 - [What is a brand ambassador? How they're paid, and how they differ from influencers and affiliates](https://transformer.gg/blog/what-is-a-brand-ambassador.md): A brand ambassador represents one brand over months or years, not a single campaign
 - [What is a good engagement rate for influencers? 2026 benchmarks by tier](https://transformer.gg/blog/what-is-a-good-engagement-rate.md): A good engagement rate is at or above the median for that creator's follower tier
