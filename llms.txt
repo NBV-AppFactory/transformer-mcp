@@ -83,6 +83,7 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## Articles
 
 - [Blog](https://transformer.gg/blog): influencer marketing, explained (RSS: https://transformer.gg/blog/rss.xml; every article also has a .md version)
+- [Join Transformer.gg without connecting your X account: sign up with email and add your handle](https://transformer.gg/blog/sign-up-without-connecting-x.md): You can join Transformer.gg with just your email, type your X handle in yourself, and take paid offers…
 - [UGC agency vs marketplace: what an agency does, what it costs, and when to hire one](https://transformer.gg/blog/ugc-agency-vs-marketplace.md): A UGC agency recruits, briefs and manages creators for a retainer or a markup
 - [How to Run a Creator Agency on Transformer.gg](https://transformer.gg/blog/creator-agency-guide-transformer.md): Step-by-step playbook for talent managers and creator agencies on Transformer.gg
 - [Creator Agency Accounting: Separate Ledgers, Commission Splits, and Payouts](https://transformer.gg/blog/creator-agency-accounting-and-payout-splits.md): How creator agencies handle accounting across multiple talent
