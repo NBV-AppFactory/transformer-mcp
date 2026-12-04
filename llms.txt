@@ -83,6 +83,16 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## Articles
 
 - [Blog](https://transformer.gg/blog): influencer marketing, explained (RSS: https://transformer.gg/blog/rss.xml; every article also has a .md version)
+- [Use your AI agent to check your creator offers on Transformer.gg](https://transformer.gg/blog/agent-creator-check-offers.md): Creators can ask an AI agent to check their Transformer.gg offers, flag the ones above their price that fit…
+- [Use your AI agent to see what's next on your Transformer.gg deals](https://transformer.gg/blog/agent-creator-deals.md): Creators can ask an AI agent which Transformer.gg deals are waiting on them and what to do next for each
+- [Use your AI agent to see your Transformer.gg profile and rate](https://transformer.gg/blog/agent-creator-profile-rate.md): Creators can ask an AI agent to show their Transformer.gg audience profile and the rate it suggests for one…
+- [Use Transformer.gg with your AI agent: setup and prompts](https://transformer.gg/blog/ai-agent-tutorials.md): Step-by-step tutorials for using Claude, ChatGPT or Cursor with Transformer.gg
+- [Set up your AI agent for Transformer.gg in one line](https://transformer.gg/blog/agent-setup-transformer-skill.md): Give your AI agent one line and it learns how to use Transformer.gg
+- [Use your AI agent to find creators for your product on Transformer.gg](https://transformer.gg/blog/agent-find-creators.md): Ask your AI agent to find X creators for your product under your budget
+- [Use your AI agent to send sponsorship offers on Transformer.gg](https://transformer.gg/blog/agent-send-offers.md): Ask your AI agent to send Transformer.gg offers to the top creators from your list
+- [Use your AI agent to check how your Transformer.gg offers are doing](https://transformer.gg/blog/agent-check-offers.md): Ask your AI agent how your Transformer.gg offers are doing
+- [Use your AI agent to draft a creator brief on Transformer.gg](https://transformer.gg/blog/agent-draft-brief.md): Ask your AI agent to draft a Transformer.gg brief for your launch
+- [Use your AI agent to plan a launch day with creators on Transformer.gg](https://transformer.gg/blog/agent-plan-launch-day.md): Ask your AI agent to plan a launch day on Transformer.gg
 - [Join Transformer.gg without connecting your X account: sign up with email and add your handle](https://transformer.gg/blog/sign-up-without-connecting-x.md): You can join Transformer.gg with just your email, type your X handle in yourself, and take paid offers…
 - [UGC agency vs marketplace: what an agency does, what it costs, and when to hire one](https://transformer.gg/blog/ugc-agency-vs-marketplace.md): A UGC agency recruits, briefs and manages creators for a retainer or a markup
 - [How to Run a Creator Agency on Transformer.gg](https://transformer.gg/blog/creator-agency-guide-transformer.md): Step-by-step playbook for talent managers and creator agencies on Transformer.gg
