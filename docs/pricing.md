@@ -1,6 +1,6 @@
 # Creators set their rate. Brands pay per confirmed post.
 
-Free to join and free to send offers. No subscription and no minimum offer. Creators get paid the rate they set; brands pay that rate plus the Transformer.gg fee.
+Free to join and free to send offers. No subscription. Offers start at $25 to the creator. Creators get paid the rate they set; brands pay that rate plus the Transformer.gg fee.
 
 Brands pay per offer, only when a creator accepts, and payment is released once the Transformer team confirms the post.
 
@@ -57,7 +57,7 @@ Once the Transformer team confirms the post, the creator's full rate is credited
 
 How much does Transformer cost?
 
-Nothing up front: no subscription, seats or minimums. Creators get paid the rate they set, and brands pay that rate plus the 20% Transformer platform fee.
+Nothing up front: no subscription or seats, and offers start at $25 to the creator. Creators get paid the rate they set, and brands pay that rate plus the 20% Transformer platform fee.
 
 What does a creator get from a $200 sponsored post?
 

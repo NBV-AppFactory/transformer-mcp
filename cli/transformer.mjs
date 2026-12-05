@@ -856,12 +856,14 @@ const commands = {
   async "admin-payouts"() {
     const sub = args[0] || "list";
     if (sub === "list") return out(await call("GET", `/admin/payout-requests?status=${flags.status || "requested"}`), (d) => {
-      for (const r of d.requests) console.log(`${r.id}  ${r.status.padEnd(9)} ${usd(r.amountUsd).padStart(8)}  ${r.method.type.padEnd(6)} ${r.method.masked}  ${r.creator.name ?? ""} ${r.creator.x ?? ""}${r.flagged ? `  FLAG: ${r.flagReason}` : ""}`);
+      for (const r of d.requests) console.log(`${r.id}  rev ${r.destinationRev ?? "-"}  ${r.status.padEnd(9)} ${usd(r.amountUsd).padStart(8)}  ${r.method.type.padEnd(6)} ${r.method.masked}  ${r.creator.name ?? ""} ${r.creator.x ?? ""}${r.flagged ? `  FLAG: ${r.flagReason}` : ""}`);
       console.log(`owed ${usd(d.totals.owedUsd)} · paid this month ${usd(d.totals.paidThisMonthUsd)} · fees this month ${usd(d.totals.feesThisMonthUsd)}`);
     });
     if (sub === "paid" && args[1]) {
       if (!flags.reference) die("--reference is required (Wise transfer id, trace number or tx hash)");
-      return out(await call("POST", `/admin/payout-requests/${args[1]}/mark-paid`, { reference: flags.reference, feeUsd: Number(flags.fee || 0), paidAt: flags["paid-at"], note: flags.note }), (d) =>
+      // The exact destination you reviewed (the "rev" in admin-payouts list); refused if it changed since (Security, 2026-12-01).
+      if (!flags["destination-rev"]) die("--destination-rev is required: the request's rev from `transformer admin-payouts list` (marks paid only for the destination you reviewed)");
+      return out(await call("POST", `/admin/payout-requests/${args[1]}/mark-paid`, { reference: flags.reference, feeUsd: Number(flags.fee || 0), paidAt: flags["paid-at"], note: flags.note, destinationRev: flags["destination-rev"] }), (d) =>
         console.log(`✓ marked paid: ${usd(d.request.amountUsd)} ref ${d.request.reference}`));
     }
     if (sub === "wise" && args[1]) {
@@ -870,7 +872,7 @@ const commands = {
       return out(await call("POST", `/admin/payout-requests/${args[1]}/pay-wise`), (d) =>
         console.log(`✓ Wise transfer ${d.transferId}: funding ${d.fund.status}${d.wise.error ? ` (${d.wise.error})` : ""}; status ${d.wise.status}. Marked paid automatically when Wise sends it.`));
     }
-    die("usage: transformer admin-payouts list [--status requested|flagged|paid|rejected] | paid <id> --reference … [--fee 0] [--paid-at 2026-10-26] | wise <id> [--preview]   (admin keys)");
+    die("usage: transformer admin-payouts list [--status requested|flagged|paid|rejected] | paid <id> --reference … --destination-rev <rev> [--fee 0] [--paid-at 2026-10-26] | wise <id> [--preview]   (admin keys)");
   },
   async drafts() {
     const sub = args[0] || "list";
@@ -1048,7 +1050,7 @@ const commands = {
   payout list | request [--amount 40] [--method <id>] | cancel <id>   (min $10; $1 fee at $100+, $5 under $100)
   tax-form show | submit --file form.json      W-9 or W-8BEN (needed above the yearly threshold)
   questions list [--status new] [--source …] [--since date] | show <id> | plan|publish|skip <id> [--url …] | status   (admin keys)
-  admin-payouts list [--status …] | paid <id> --reference … [--fee 0]   (admin keys)
+  admin-payouts list [--status …] | paid <id> --reference … --destination-rev <rev> [--fee 0]   (admin keys)
   persona list | create --name Nova [--niches "dev tools,ai"] [--look "…"] [--tone …]   AI personas you run
   persona looks <id> [--look …] | select <id> <assetId> | voice <id> "<description>" [--gender female] | voice <id> select <previewId>
   persona attest <id> | activate <id> | get <id> | stats <id> [--range 30d]
