@@ -58,6 +58,12 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## What's new
 
 - [What's new](https://transformer.gg/whats-new.md): every shipped feature, newest first
+- [Cleaner brand campaign update emails](https://transformer.gg/whats-new/cleaner-brand-digest-emails.md): Brand update emails on Transformer.gg now use clear subject lines, group closed offers into one compact table, and merge similar-creator picks into a single deduplicated card at the bottom.
+- [Connect more networks and Discord right from your sidebar](https://transformer.gg/whats-new/connect-more-accounts-from-sidebar.md): A compact card in your Transformer.gg sidebar now shows the next unconnected social account or channel to link, and What's new cards now include direct action buttons.
+- [Every handle links to the profile, plus clearer multi-network offers](https://transformer.gg/whats-new/clickable-handles-and-clearer-offers.md): Every creator and brand handle across Transformer.gg now opens their social profile in a new tab, and LinkedIn, Instagram, TikTok, and Threads offers display the creator's name, avatar, and follower count clearly.
+- [External links now always open in a new tab](https://transformer.gg/whats-new/external-links-open-in-new-tab.md): Every link on Transformer.gg that leads to another website (social profiles, Discord, Stripe Checkout, and external references in guides) now opens in a new tab so you never lose your place.
+- [Richer share cards for your creator booking page](https://transformer.gg/whats-new/richer-creator-share-cards.md): Sharing your Transformer.gg creator page now generates an updated preview card with your connected network handles, niche rank, starting post price, and up to five performance stat tiles.
+- [Shareable links straight to any open campaign](https://transformer.gg/whats-new/shareable-brief-links.md): Direct /briefs campaign links now open a creator's one-step apply page, show clear campaign context before sign-in, and render descriptive preview cards when shared on Discord, X, or iMessage.
 - [Join the creator Discord in one click](https://transformer.gg/whats-new/creator-discord.md): Your Transformer.gg dashboard has a Join the Creator Discord card. One click connects your Discord, adds you to the server with your creator role, and lets you share your score card in #show-your-score.
 - [Open similar creators' pages and profiles](https://transformer.gg/whats-new/similar-creators-links.md): On an offer page, every creator in Similar creators at this price now links to their Transformer.gg page and to their profile on X, Instagram, TikTok, LinkedIn, Threads or YouTube.
 - [Your agent shows the full price before sending](https://transformer.gg/whats-new/agent-shows-brand-total.md): When an AI agent sends offers for you on Transformer.gg, it now shows what each creator gets and what you pay with the fee included, plus the batch total, before it asks you to confirm.
@@ -72,12 +78,6 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [Instagram: any public account](https://transformer.gg/whats-new/instagram-value-and-bio-code.md): The Instagram value page works for any public handle, and creators and brands can connect any public Instagram account with a code in its bio.
 - [A full-page offer editor](https://transformer.gg/whats-new/full-page-offer-editor.md): Writing or editing an offer, or a draft, now opens a full page instead of a pop-up, and it asks before you leave with unsaved changes.
 - [Live X posts are found for you](https://transformer.gg/whats-new/auto-detect-x-posts.md): If your X account is connected, a paid offer's post is picked up automatically when it goes live; you don't have to paste the link.
-- [Offers start at $25](https://transformer.gg/whats-new/25-dollar-minimum.md): Every offer pays the creator at least $25.
-- [Offers update live](https://transformer.gg/whats-new/offers-update-live.md): Your dashboard, Offers and each offer page update on their own as offers move, with no reload.
-- [Suggested and Browse creators on one page](https://transformer.gg/whats-new/creators-one-page.md): Finding creators is now one page, Creators, with a Suggested tab (matched to your brand) and a Browse tab.
-- [Give this to your agent](https://transformer.gg/whats-new/give-this-to-your-agent.md): A one-line setup prompt teaches any AI agent (Claude, ChatGPT, Cursor) how to use Transformer.gg, with copyable prompts for common jobs.
-- [No tax form until $1,000 a year](https://transformer.gg/whats-new/tax-form-over-1000.md): Creators can be paid up to $1,000 in a calendar year without a tax form. Earnings shows a heads-up from $750.
-- [Sign up with just your email](https://transformer.gg/whats-new/sign-up-with-email-only.md): A sign-up link can open the sign-in box in email mode: only the email field and an "Email me a sign-in link" button.
 
 ## Docs
 
@@ -99,6 +99,7 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## Articles
 
 - [Blog](https://transformer.gg/blog): influencer marketing, explained (RSS: https://transformer.gg/blog/rss.xml; every article also has a .md version)
+- [Connect Instagram or TikTok with a bio code (no Business account or Facebook Page needed)](https://transformer.gg/blog/connect-instagram-tiktok-bio-code.md): Connect any public personal Instagram or TikTok account to Transformer.gg in about 15 seconds with a…
 - [Use your AI agent to check your creator offers on Transformer.gg](https://transformer.gg/blog/agent-creator-check-offers.md): Creators can ask an AI agent to check their Transformer.gg offers, flag the ones above their price that fit…
 - [Use your AI agent to see what's next on your Transformer.gg deals](https://transformer.gg/blog/agent-creator-deals.md): Creators can ask an AI agent which Transformer.gg deals are waiting on them and what to do next for each
 - [Use your AI agent to see your Transformer.gg profile and rate](https://transformer.gg/blog/agent-creator-profile-rate.md): Creators can ask an AI agent to show their Transformer.gg audience profile and the rate it suggests for one…
