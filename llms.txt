@@ -58,6 +58,11 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## What's new
 
 - [What's new](https://transformer.gg/whats-new.md): every shipped feature, newest first
+- [Actionable tips to improve your creator score](https://transformer.gg/whats-new/creator-score-improvement-tips.md): Every creator score on /value and Creator Analytics now includes a data-backed tip pointing to the single biggest engagement lever you can improve next.
+- [Approve post drafts with a note, or undo a sent-back draft](https://transformer.gg/whats-new/approve-drafts-with-notes-and-undo.md): Brands can now attach an optional reminder note right on Approve draft, undo an accidental Request changes in one click, and rely on draft pinning so a newer revision is never approved sight unseen.
+- [Launch Day Go Live in one click](https://transformer.gg/whats-new/launch-day-go-live-blast.md): Brands running Launch Day campaigns can now paste their live launch post URL to approve pending drafts and notify every funded creator at once, backed by automated prep and go-live reminders.
+- [Live anonymous deal milestones in Discord #wins](https://transformer.gg/whats-new/real-time-deal-wins-in-discord.md): Real sponsored deals on Transformer.gg now post anonymous one-line milestones in real time to Discord #wins and #creators-chat when offers are sent, funded, and paid out.
+- [Warm light and dark share cards across Transformer.gg](https://transformer.gg/whats-new/refreshed-social-share-cards.md): Transformer.gg now serves refreshed warm light and dark social share cards, plus dedicated link previews for /value, /creators, and /brands.
 - [Cleaner brand campaign update emails](https://transformer.gg/whats-new/cleaner-brand-digest-emails.md): Brand update emails on Transformer.gg now use clear subject lines, group closed offers into one compact table, and merge similar-creator picks into a single deduplicated card at the bottom.
 - [Connect more networks and Discord right from your sidebar](https://transformer.gg/whats-new/connect-more-accounts-from-sidebar.md): A compact card in your Transformer.gg sidebar now shows the next unconnected social account or channel to link, and What's new cards now include direct action buttons.
 - [Every handle links to the profile, plus clearer multi-network offers](https://transformer.gg/whats-new/clickable-handles-and-clearer-offers.md): Every creator and brand handle across Transformer.gg now opens their social profile in a new tab, and LinkedIn, Instagram, TikTok, and Threads offers display the creator's name, avatar, and follower count clearly.
@@ -73,11 +78,6 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [Creators on Transformer.gg, suggested when someone isn't](https://transformer.gg/whats-new/members-who-fit.md): When you offer a creator who isn't on Transformer.gg yet, we say so plainly and suggest 3 members who fit.
 - [Sign-in that stays put](https://transformer.gg/whats-new/sign-in-that-stays.md): A slow server or a dropped connection no longer signs you out, and X's in-app browser shows Google, LinkedIn, GitHub and email sign-in first.
 - [TikTok is live](https://transformer.gg/whats-new/tiktok.md): Creators can connect TikTok with a bio code and set a TikTok video rate, and brands can send TikTok video offers.
-- [A warning when an offer is far below a creator's rate](https://transformer.gg/whats-new/low-offer-warning.md): The offer editor warns when a price is well below the creator's typical rate, with a one-click button to use the typical price.
-- [Amazon products as brands](https://transformer.gg/whats-new/amazon-products.md): Paste an Amazon product link and that product becomes your brand, named by its title with its product image, so creators are matched to that one product.
-- [Instagram: any public account](https://transformer.gg/whats-new/instagram-value-and-bio-code.md): The Instagram value page works for any public handle, and creators and brands can connect any public Instagram account with a code in its bio.
-- [A full-page offer editor](https://transformer.gg/whats-new/full-page-offer-editor.md): Writing or editing an offer, or a draft, now opens a full page instead of a pop-up, and it asks before you leave with unsaved changes.
-- [Live X posts are found for you](https://transformer.gg/whats-new/auto-detect-x-posts.md): If your X account is connected, a paid offer's post is picked up automatically when it goes live; you don't have to paste the link.
 
 ## Docs
 
