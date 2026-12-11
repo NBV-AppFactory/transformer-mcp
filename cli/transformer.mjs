@@ -437,7 +437,7 @@ const commands = {
     if (sub === "request") return out(await call("POST", "/payout-requests", { amountUsd: flags.amount ? Number(flags.amount) : undefined, methodId: flags.method }), (d) =>
       console.log(`✓ requested ${usd(d.request.amountUsd)}${feeNote(d.request)} to ${d.request.method.masked}${d.request.flagged ? " (held for review: payout method changed in the last 24 h)" : ""}: ${d.request.id}`));
     if (sub === "cancel" && args[1]) return out(await call("POST", `/payout-requests/${args[1]}/cancel`), () => console.log("✓ cancelled; the amount is available again"));
-    die("usage: transformer payout list | request [--amount 40] [--method <id>] | cancel <id>   (min $10; $1 fee at $100+, $5 under $100)");
+    die("usage: transformer payout list | request [--amount 25] [--method <id>] | cancel <id>   (min $10; $1 fee at $100+, $5 under $100)");
   },
   async "tax-form"() {
     if ((args[0] || "show") === "show") return out(await call("GET", "/tax-form"), (d) =>
@@ -1047,7 +1047,7 @@ const commands = {
   submit <id> <x-post-url>      verify a post you made on X with your tracked link (creator)
   earnings | balance            what you've earned and can request (creator)
   methods list | add --type wise --name … --email … --country GB --currency GBP | default <id> | remove <id>
-  payout list | request [--amount 40] [--method <id>] | cancel <id>   (min $10; $1 fee at $100+, $5 under $100)
+  payout list | request [--amount 25] [--method <id>] | cancel <id>   (min $10; $1 fee at $100+, $5 under $100)
   tax-form show | submit --file form.json      W-9 or W-8BEN (needed above the yearly threshold)
   questions list [--status new] [--source …] [--since date] | show <id> | plan|publish|skip <id> [--url …] | status   (admin keys)
   admin-payouts list [--status …] | paid <id> --reference … --destination-rev <rev> [--fee 0]   (admin keys)
