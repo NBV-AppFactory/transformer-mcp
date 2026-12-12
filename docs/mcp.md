@@ -16,7 +16,7 @@ mcp.json
 {
   "mcpServers": {
     "transformer": {
-      "url": "https://transformer.gg/mcp",
+      "url": "undefined/mcp",
       "headers": { "Authorization": "Bearer tf_live_…" }
     }
   }
@@ -28,7 +28,7 @@ Claude Code:
 shell
 
 ```
-claude mcp add --transport http transformer https://transformer.gg/mcp --header "Authorization: Bearer $TRANSFORMER_API_KEY"
+claude mcp add --transport http transformer undefined/mcp --header "Authorization: Bearer $TRANSFORMER_API_KEY"
 ```
 
 ### Tools
@@ -59,7 +59,7 @@ Tool inputs mirror the REST request bodies below: offer tools take an `offerId`,
 
 Install the `transformer` binary, then sign in with an API key:
 
-$ curl -fsSL https://transformer.gg/install | sh
+$ curl -fsSL undefined/install | sh
 
 commands
 
