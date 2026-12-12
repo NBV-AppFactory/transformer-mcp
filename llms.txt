@@ -19,7 +19,7 @@ Key facts:
 - Attribution: each accepted offer gets a tracked link (https://transformer.gg/r/<code>) that appends a tf_click id to the brand's URL. The brand reports sales with POST /api/v1/conversions and commission is calculated per sale. Per-creator landing pages and a visit pixel are supported.
 - Agent access: MCP server at https://transformer.gg/mcp (streamable HTTP), REST API at https://transformer.gg/api/v1, CLI installed with `curl -fsSL https://transformer.gg/install | sh`. MCP clients that support sign-in (Claude, Claude Code, ChatGPT, Cursor, …) just add the URL and sign in, picking the workspace the agent acts for (OAuth 2.1, revocable in Settings → Agents). Headless agents, the REST API and the CLI use a workspace API key (tf_live_…) as a bearer token; one key or connection acts for exactly one brand or creator workspace.
 - Operated by North Bay Opco I, Inc. (a Delaware corporation), Miami, Florida. Support: support@transformer.gg.
-- Transformer.gg is part of North Bay Ventures, the studio run by Jon Oringer, who founded Shutterstock and took it public. Transformer is not part of Shutterstock. About: https://transformer.gg/about
+- Part of North Bay Ventures, the studio run by Jon Oringer, who founded Shutterstock and took it public. Transformer is not part of Shutterstock. About: https://transformer.gg/about
 
 ## Three ways brands run sponsorships
 
@@ -58,6 +58,10 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 ## What's new
 
 - [What's new](https://transformer.gg/whats-new.md): every shipped feature, newest first
+- [Bank or debit card payouts via Stripe](https://transformer.gg/whats-new/bank-payouts-via-stripe.md): Creators can now connect a bank account or debit card through Stripe for payouts (usually about 2 days), alongside USDC on Solana (usually within hours), replacing Dots for new bank payouts.
+- [Instagram posts on open campaigns and creator pitches](https://transformer.gg/whats-new/instagram-open-campaigns-and-pitches.md): Brands can now publish open campaign briefs for Instagram Reels, feed posts, Stories, and Collabs, and creators with connected Instagram accounts can pitch their rate directly.
+- [PDF payout statements, yearly summaries, and automatic email receipts](https://transformer.gg/whats-new/pdf-payout-statements-and-email-receipts.md): Creators can now download a PDF statement for every paid payout and a yearly summary, save optional legal and tax details for their statements, and opt in to receive each PDF automatically by email.
+- [Transformer.gg in 21 languages, including localized guides](https://transformer.gg/whats-new/transformer-in-21-languages-and-localized-blog.md): Public pages, creator and brand dashboards, and 25 blog guides are now live in 21 languages with per-language URLs, a built-in language switcher, and right-to-left layout for Arabic and Urdu.
 - [Creator Invite & Earn: refer creators and track clicks live](https://transformer.gg/whats-new/creator-invite-and-earn-program.md): Creators now have a dedicated Invite & Earn page with a Share Kit, clean referral link, and live click tracker to earn $10 on a referred creator's first $50+ deal plus 5% of their payouts for 12 months.
 - [Creator sidebar Balance card and clear payout speed labels](https://transformer.gg/whats-new/creator-sidebar-balance-and-payout-speeds.md): Creators now see a live Balance card in the sidebar and mobile drawer, and payout settings now list USDC on Solana first as Fastest (paid in minutes once approved) alongside Dots (24 to 48 hours).
 - [Custom creator short links and cleaner share URLs](https://transformer.gg/whats-new/custom-creator-short-links.md): Creators who signed in with X can now claim a one-time custom /c/yourname short address with automatic redirects from old links, and Copy link buttons now copy clean URLs without UTM parameters.
@@ -74,10 +78,10 @@ Brands can run sponsorships on Transformer.gg in three ways. Single posts and la
 - [Cleaner brand campaign update emails](https://transformer.gg/whats-new/cleaner-brand-digest-emails.md): Brand update emails on Transformer.gg now use clear subject lines, group closed offers into one compact table, and merge similar-creator picks into a single deduplicated card at the bottom.
 - [Connect more networks and Discord right from your sidebar](https://transformer.gg/whats-new/connect-more-accounts-from-sidebar.md): A compact card in your Transformer.gg sidebar now shows the next unconnected social account or channel to link, and What's new cards now include direct action buttons.
 - [Every handle links to the profile, plus clearer multi-network offers](https://transformer.gg/whats-new/clickable-handles-and-clearer-offers.md): Every creator and brand handle across Transformer.gg now opens their social profile in a new tab, and LinkedIn, Instagram, TikTok, and Threads offers display the creator's name, avatar, and follower count clearly.
-- [External links now always open in a new tab](https://transformer.gg/whats-new/external-links-open-in-new-tab.md): Every link on Transformer.gg that leads to another website (social profiles, Discord, Stripe Checkout, and external references in guides) now opens in a new tab so you never lose your place.
-- [Richer share cards for your creator booking page](https://transformer.gg/whats-new/richer-creator-share-cards.md): Sharing your Transformer.gg creator page now generates an updated preview card with your connected network handles, niche rank, starting post price, and up to five performance stat tiles.
-- [Shareable links straight to any open campaign](https://transformer.gg/whats-new/shareable-brief-links.md): Direct /briefs campaign links now open a creator's one-step apply page, show clear campaign context before sign-in, and render descriptive preview cards when shared on Discord, X, or iMessage.
-- [Join the creator Discord in one click](https://transformer.gg/whats-new/creator-discord.md): Your Transformer.gg dashboard has a Join the Creator Discord card. One click connects your Discord, adds you to the server with your creator role, and lets you share your score card in #show-your-score.
+
+## Languages
+
+The site is available in 21 languages: English, Spanish, French, Japanese, Portuguese, German, Korean, Chinese (Simplified), Hindi, Italian, Dutch, Turkish, Indonesian, Chinese (Traditional), Polish, Arabic, Thai, Bengali, Urdu, Vietnamese, Russian. English is at the root (https://transformer.gg/brands); every other language has its own URLs under a language prefix, https://transformer.gg/<lang>/… (for example https://transformer.gg/es/brands, https://transformer.gg/es/pricing). Prefixes: es, fr, ja, pt, de, ko, zh, hi, it, nl, tr, id, zh-tw, pl, ar, th, bn, ur, vi, ru. Each page lists its language versions with hreflang alternates, and sitemap.xml has them all.
 
 ## Docs
 

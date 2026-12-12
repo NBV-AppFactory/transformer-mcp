@@ -8,13 +8,13 @@
 Claude Code (MCP)
 
 ```
-claude mcp add --transport http transformer https://transformer.gg/mcp --header "Authorization: Bearer $TRANSFORMER_API_KEY"
+claude mcp add --transport http transformer undefined/mcp --header "Authorization: Bearer $TRANSFORMER_API_KEY"
 ```
 
 CLI
 
 ```
-curl -fsSL https://transformer.gg/install | sh
+curl -fsSL undefined/install | sh
 transformer login
 ```
 
