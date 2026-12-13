@@ -8,7 +8,7 @@ Brands pay per offer, only when a creator accepts, and payment is released once 
 
 ## Example: one X post at a $200 creator rate ($250 brand total)
 
-\# creators get paid the rate they set; the Transformer fee is added on top for brands
+\# creators get paid the rate they set; the Transformer.gg fee is added on top for brands
 
 Creator's rate (creator receives 100%) $200.00
 
@@ -51,7 +51,7 @@ The creator writes the post on X or LinkedIn in their own words, with the tracke
 
 ### Confirmed, then paid
 
-Once the Transformer team confirms the post, the creator's full rate is credited to their balance. Creators withdraw from $10 ($1 payout fee for $100+, $5 under $100; or hold balance until $100).
+Once the Transformer team confirms the post, the creator's full rate is credited to their balance. Creators can request payouts from $10 ($1 payout fee for $100+, $5 under $100; or hold balance until $100).
 
 ## Pricing questions
 
