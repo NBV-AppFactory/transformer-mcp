@@ -66,6 +66,20 @@ async function call(method, path, body) {
 function die(msg) { console.error(`✗ ${msg}`); process.exit(1); }
 const usd = (n) => `$${Number(n).toFixed(n % 1 ? 2 : 0)}`;
 const out = (data, pretty) => (json ? console.log(JSON.stringify(data, null, 2)) : pretty(data));
+// Money-moving calls (methods remove, payout request, admin-payouts paid|wise) can answer 202
+// {status:"pending_approval", approvalId, approvalUrl, expiresAt, message}: nothing happened yet, and a person must
+// confirm in the browser with a passkey or authenticator. Say exactly that, never "✓ done", and never open, follow
+// or poll the link (Security, 2026-12-13). --json still prints the raw body. Server text is stripped of control
+// characters so a response can't rewrite the terminal.
+const plain = (v) => String(v ?? "").replace(/[\u0000-\u001f\u007f-\u009f]/g, "");
+const isPendingApproval = (d) => d != null && typeof d === "object" && d.status === "pending_approval";
+function printPendingApproval(d) {
+  console.log("… Pending human approval: no change made yet.");
+  console.log(`  ${plain(d.message) || "Review and confirm in the browser with a passkey or authenticator."}`);
+  console.log(`  Approve here: ${plain(d.approvalUrl) || `${BASE}/settings/security`}`);
+  if (d.approvalId || d.expiresAt) console.log(`  Approval ${plain(d.approvalId) || "?"}${d.expiresAt ? `, expires ${plain(d.expiresAt)}` : ""}`);
+}
+const outAction = (data, pretty) => out(data, (d) => (isPendingApproval(d) ? printPendingApproval(d) : pretty(d)));
 const creatorOf = (o) => {
   if (o.network === "linkedin") {
     const liSocial = (o.creator?.socials ?? []).find((s) => s.provider === "linkedin")?.handle;
@@ -426,7 +440,7 @@ const commands = {
     // decide where money goes. The API answers 403 payout_method_web_only; the CLI says so up front.
     if (sub === "add" || sub === "default")
       die("Payout methods can only be added or made the default on the website, signed in: https://transformer.gg/settings/payouts\n(The CLI can list them, remove one, and request a payout to a method saved there.)");
-    if (sub === "remove" && args[1]) return out(await call("DELETE", `/payout-methods/${args[1]}`), () => console.log("✓ removed"));
+    if (sub === "remove" && args[1]) return outAction(await call("DELETE", `/payout-methods/${args[1]}`), () => console.log("✓ removed"));
     die("usage: transformer methods list | remove <id>   (add or change methods at https://transformer.gg/settings/payouts)");
   },
   async payout() {
@@ -434,7 +448,7 @@ const commands = {
     const feeNote = (r) => (r.feeUsd != null ? ` (fee ${usd(r.feeUsd)}, net ${usd(r.netUsd ?? Math.max(0, r.amountUsd - r.feeUsd))})` : "");
     if (sub === "list") return out(await call("GET", "/payout-requests"), (d) =>
       d.requests.length ? d.requests.forEach((r) => console.log(`${r.id}  ${r.status.padEnd(9)} ${usd(r.amountUsd).padStart(8)}${feeNote(r)}  ${r.method.masked}${r.reference ? `  ref ${r.reference}` : ""}${r.rejectReason ? `  (${r.rejectReason})` : ""}`)) : console.log("No payout requests."));
-    if (sub === "request") return out(await call("POST", "/payout-requests", { amountUsd: flags.amount ? Number(flags.amount) : undefined, methodId: flags.method }), (d) =>
+    if (sub === "request") return outAction(await call("POST", "/payout-requests", { amountUsd: flags.amount ? Number(flags.amount) : undefined, methodId: flags.method }), (d) =>
       console.log(`✓ requested ${usd(d.request.amountUsd)}${feeNote(d.request)} to ${d.request.method.masked}${d.request.flagged ? " (held for review: payout method changed in the last 24 h)" : ""}: ${d.request.id}`));
     if (sub === "cancel" && args[1]) return out(await call("POST", `/payout-requests/${args[1]}/cancel`), () => console.log("✓ cancelled; the amount is available again"));
     die("usage: transformer payout list | request [--amount 25] [--method <id>] | cancel <id>   (min $10; $1 fee at $100+, $5 under $100)");
@@ -863,13 +877,13 @@ const commands = {
       if (!flags.reference) die("--reference is required (Wise transfer id, trace number or tx hash)");
       // The exact destination you reviewed (the "rev" in admin-payouts list); refused if it changed since (Security, 2026-12-01).
       if (!flags["destination-rev"]) die("--destination-rev is required: the request's rev from `transformer admin-payouts list` (marks paid only for the destination you reviewed)");
-      return out(await call("POST", `/admin/payout-requests/${args[1]}/mark-paid`, { reference: flags.reference, feeUsd: Number(flags.fee || 0), paidAt: flags["paid-at"], note: flags.note, destinationRev: flags["destination-rev"] }), (d) =>
+      return outAction(await call("POST", `/admin/payout-requests/${args[1]}/mark-paid`, { reference: flags.reference, feeUsd: Number(flags.fee || 0), paidAt: flags["paid-at"], note: flags.note, destinationRev: flags["destination-rev"] }), (d) =>
         console.log(`✓ marked paid: ${usd(d.request.amountUsd)} ref ${d.request.reference}`));
     }
     if (sub === "wise" && args[1]) {
       if (flagOn("preview")) return out(await call("GET", `/admin/payout-requests/${args[1]}/wise-preview`), (d) =>
         console.log(`${usd(d.sourceAmountUsd)} from USD balance (${d.usdBalance ?? "?"} available) → ${d.targetAmount} ${d.currency} at ${d.rate}, Wise fee ${usd(d.feeUsd)} (${d.recipientType} recipient, ${d.env})`));
-      return out(await call("POST", `/admin/payout-requests/${args[1]}/pay-wise`), (d) =>
+      return outAction(await call("POST", `/admin/payout-requests/${args[1]}/pay-wise`), (d) =>
         console.log(`✓ Wise transfer ${d.transferId}: funding ${d.fund.status}${d.wise.error ? ` (${d.wise.error})` : ""}; status ${d.wise.status}. Marked paid automatically when Wise sends it.`));
     }
     die("usage: transformer admin-payouts list [--status requested|flagged|paid|rejected] | paid <id> --reference … --destination-rev <rev> [--fee 0] [--paid-at 2026-10-26] | wise <id> [--preview]   (admin keys)");
@@ -1066,6 +1080,8 @@ const commands = {
   conversions report --click <tf_click> --amount 49 --order A-1001   (brand)
   stats <id>                    clicks, sales, revenue, commission
 
+Payout requests, method removal and admin payouts may need a person to approve in the browser: the CLI then
+prints "Pending human approval" and the approval link, and nothing changes until it is approved.
 Add --json to any command for raw output. Docs: ${BASE}/docs`);
   },
 };
