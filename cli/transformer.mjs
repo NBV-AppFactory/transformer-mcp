@@ -63,6 +63,19 @@ async function call(method, path, body) {
   if (!res.ok) die(data.error || `HTTP ${res.status}`);
   return data;
 }
+function pageOut(data, pretty) {
+  return out(data, d => {
+    pretty(d);
+    if (d.hasMore) console.log(`Of ${d.total} matching results, continue with --offset ${d.nextOffset}`);
+  });
+}
+function listQuery(keys = []) {
+  const query = new URLSearchParams();
+  for (const k of ["limit", "offset", "q", "sort", "network", ...keys]) {
+    if (flags[k] !== undefined) query.set(k === "declined-by" ? "declinedBy" : k === "hide-nsfw" ? "hideNsfw" : k, flags[k]);
+  }
+  return query.size ? "?" + query : "";
+}
 function die(msg) { console.error(`✗ ${msg}`); process.exit(1); }
 const usd = (n) => `$${Number(n).toFixed(n % 1 ? 2 : 0)}`;
 const out = (data, pretty) => (json ? console.log(JSON.stringify(data, null, 2)) : pretty(data));
@@ -170,17 +183,6 @@ const commands = {
       if (d.more) console.log(`More: --page ${d.page + 1}`);
     });
   },
-  // Suggested X posts in each creator's voice: transformer posts --creator <profileId|@handle> [--creator …] [--url https://…] [--previous "…"]
-  async posts() {
-    const pick = (k) => process.argv.slice(2).flatMap((v, i, a) => (v === `--${k}` && a[i + 1] ? [a[i + 1]] : []));
-    const creators = pick("creator");
-    if (!creators.length) die('usage: transformer posts --creator <profileId|@handle> [--creator …] [--url https://…] [--previous "<earlier draft>"]');
-    const items = creators.map((c) => (/^[0-9a-f-]{36}$/i.test(c) ? { profileId: c } : { creator: c }));
-    return out(await call("POST", "/post-drafts", { items, ...(flags.url ? { url: flags.url } : {}), ...(flags.previous ? { previous: flags.previous } : {}) }), (d) => {
-      d.drafts.forEach((x, i) => console.log(`${creators[i]}:\n${x.text}\n`));
-      console.log(`cost $${d.costUsd}`);
-    });
-  },
   // Add creators by handle (we look them up on X and index them; contacts nobody): transformer add @a @b x.com/c  ·  transformer added [--status ready]
   async add() {
     if (!args.length) die("usage: transformer add @handle [@handle… | x.com/handle…]   (brand; up to 50 at a time)");
@@ -248,12 +250,6 @@ const commands = {
       for (const n of c.socials) networkCard(n);
     });
   },
-  async social() {
-    const sub = args[0] || "show";
-    if (sub === "show") return out(await call("GET", "/social"), (d) => (d.accounts.length ? d.accounts.forEach(networkCard) : console.log("No networks connected. Connect X from the dashboard.")));
-    if (sub === "sync") return out(await call("POST", `/social/${args[1] || "x"}/sync`), (d) => { console.log(d.synced ? "✓ synced" : "= synced in the last 10 minutes; showing stored data"); networkCard(d.account); });
-    die("usage: transformer social show|sync");
-  },
   async profile() {
     const sub = args[0] || "show";
     const show = ({ profile: p }) => {
@@ -314,9 +310,9 @@ const commands = {
   },
   async offers() {
     const sub = args[0] || "list";
-    if (sub === "list") return out(await call("GET", `/offers${flags.status ? `?status=${flags.status}` : ""}`), (d) => (d.offers.length ? d.offers.forEach((o) => console.log(offerLine(o))) : console.log("No offers.")));
+    if (sub === "list") return pageOut(await call("GET", `/offers${listQuery(["status","stage","declined-by","hide-nsfw"])}`), (d) => (d.offers.length ? d.offers.forEach((o) => console.log(offerLine(o))) : console.log("No offers.")));
     // transformer offers status: each offer's stage (awaiting_payment → sent → accepted → posted → verified → paid, or declined / expired / refunded_to_balance)
-    if (sub === "status") return out(await call("GET", "/offers"), (d) => (d.offers.length ? d.offers.forEach((o) => console.log(`${o.id}  ${(o.stage ?? o.status).padEnd(19)} ${usd(o.payoutUsd).padStart(7)}  ${creatorOf(o).padEnd(20)} ${o.title}`)) : console.log("No offers.")));
+    if (sub === "status") return pageOut(await call("GET", `/offers${listQuery(["status","stage","declined-by","hide-nsfw"])}`), (d) => (d.offers.length ? d.offers.forEach((o) => console.log(`${o.id}  ${(o.stage ?? o.status).padEnd(19)} ${usd(o.payoutUsd).padStart(7)}  ${creatorOf(o).padEnd(20)} ${o.title}`)) : console.log("No offers.")));
     if (sub === "create") {
       // Fields left out come from --template (if given) or the server defaults.
       const net = flags.network ? String(flags.network).toLowerCase() : undefined;
@@ -333,7 +329,12 @@ const commands = {
       const acceptUsual = flagOn("accept-usual-price");
       const priceFlagsGiven = [flags["creator-amount"], flags["brand-total"], flags.payout].filter((v) => v !== undefined).length;
       if (priceFlagsGiven > 1) die("use only one of --creator-amount, --brand-total, or --payout");
+      const saved = flags.composition || flags.line || flags.revision;
+      if (saved && (!flags.composition || !flags.line || !Number.isSafeInteger(Number(flags.revision)) || Number(flags.revision) < 1 || flags.creators || flags.csv))
+        die("Send one reviewed line with --composition <id> --line <lineId> --revision <number>.");
       const fields = {
+        ...(saved ? { draftRef: { id: flags.composition, lineId: flags.line, revision: Number(flags.revision) } } : {}),
+        ...(flags["video-brief"] ? { videoBrief: JSON.parse(readFileSync(flags["video-brief"], "utf8")) } : {}),
         templateId: flags.template, title: flags.title, brief: flags.brief, url: flags.url, deliverable: flags.deliverable,
         quantity: flags.quantity && Number(flags.quantity),
         ...(flags["creator-amount"] !== undefined ? { creatorAmountUsd: Number(flags["creator-amount"]) } : {}),
@@ -404,7 +405,7 @@ const commands = {
     }
     if (sub === "reply" && args[1] && flags.text) return out(await call("POST", `/reviews/${args[1]}/reply`, { text: flags.text }), () => console.log("✓ replied"));
     if (sub === "report" && args[1] && flags.reason) return out(await call("POST", `/reviews/${args[1]}/report`, { reason: flags.reason }), () => console.log("✓ reported to the moderators"));
-    if (sub === "list" && args[1]) return out(await call("GET", `/workspaces/${args[1]}/reviews?${new URLSearchParams({ ...(flags.stars && { stars: flags.stars }), ...(flags.page && { page: flags.page }) })}`), (d) => {
+    if (sub === "list" && args[1]) return out(await call("GET", `/workspaces/${args[1]}/reviews?${new URLSearchParams({ ...(flags["hide-nsfw"] && { hideNsfw: flags["hide-nsfw"] }), ...(flags.stars && { stars: flags.stars }), ...(flags.page && { page: flags.page }) })}`), (d) => {
       console.log(ratingLine(d.rating));
       d.reviews.forEach((r) => console.log(starLine(r)));
     });
@@ -541,11 +542,11 @@ const commands = {
       return `${p.brief.id}  ${p.launchDate ?? "-"} (${p.launchWindowHours ?? 24}h)  ${s.totalOffers ?? 0} offers (${s.accepted ?? 0} accepted, ${s.confirmed ?? 0} confirmed, ${usd(s.spentUsd ?? 0)} spent)  ${p.brief.title}${p.brief.isOpen ? "  [open]" : ""}`;
     };
     if (sub === "list") {
-      return out(await call("GET", "/launch-packages"), (d) =>
+      return pageOut(await call("GET", `/launch-packages${listQuery()}`), (d) =>
         d.packages.length ? d.packages.forEach((p) => console.log(pkgLine(p))) : console.log("No launch packages."));
     }
     if (sub === "show" && args[1]) {
-      return out(await call("GET", `/launch-packages/${args[1]}`), (d) => {
+      return pageOut(await call("GET", `/launch-packages/${args[1]}${listQuery(["hide-nsfw"])}`), (d) => {
         const s = d.summary ?? {};
         console.log(`${d.brief.title}  (${d.brief.launchDate ?? "-"}, ${d.brief.launchWindowHours ?? 24}h window)${d.brief.isOpen ? "  [open]" : ""}`);
         console.log(`  id          ${d.brief.id}`);
@@ -642,19 +643,38 @@ const commands = {
       return f;
     };
     const line = (b) => `${b.id}  ${b.status.padEnd(7)} ${b.title}${b.isOpen ? " [open]" : ""}${b.launchDate ? ` (${b.launchDate})` : ""}  · ${b.creatorReceivesUsd != null ? `creator ${usd(b.creatorReceivesUsd)} (brand ${usd(b.payoutUsd)})` : "tiers"} · ${b.counts.sent + b.counts.accepted} out, ${b.counts.verified} confirmed, ${b.stats.clicks} clicks, ${b.stats.signups} signups`;
-    if (sub === "list") return out(await call("GET", `/briefs${flags.status ? `?status=${flags.status}` : ""}`), (d) => (d.briefs.length ? d.briefs.forEach((b) => console.log(line(b))) : console.log("No briefs.")));
+    if (sub === "list") {
+      const params = new URLSearchParams();
+      for (const key of ["status", "network", "sort", "q", "offset", "limit"]) {
+        if (flags[key] !== undefined) params.set(key, flags[key]);
+      }
+      if (flags.type) params.set("campaignType", flags.type);
+      return out(await call("GET", `/briefs${params.size ? `?${params}` : ""}`), (d) => {
+        if (!d.briefs.length) return console.log("No briefs.");
+        d.briefs.forEach((b) => console.log(line(b)));
+        if (d.hasMore) console.log(`Of ${d.total} matching briefs, continue with --offset ${d.nextOffset}`);
+      });
+    }
     if (sub === "create") return out(await call("POST", "/briefs", fields()), (d) => console.log(`✓ ${line(d.brief)}`));
     if (sub === "edit" && args[1]) return out(await call("PATCH", `/briefs/${args[1]}`, fields()), (d) => console.log(`✓ ${line(d.brief)}`));
     if (sub === "close" && args[1]) return out(await call("POST", `/briefs/${args[1]}/close`), (d) => console.log(`✓ closed ${d.brief.title}`));
-    if (sub === "show" && args[1]) return out(await call("GET", `/briefs/${args[1]}`), (d) => { console.log(line(d.brief)); d.offers.forEach((o) => console.log(`  ${offerLine(o)}`)); });
+    if (sub === "show" && args[1]) return pageOut(await call("GET", `/briefs/${args[1]}${listQuery(["hide-nsfw"])}`), (d) => { console.log(line(d.brief)); d.offers.forEach((o) => console.log(`  ${offerLine(o)}`)); });
     if (sub === "applications" && args[1]) {
-      const qs = flags.status ? `?status=${encodeURIComponent(flags.status)}` : "";
+      const params = new URLSearchParams();
+      for (const key of ["status", "network", "sort", "q", "offset", "limit"]) {
+        if (flags[key] !== undefined) params.set(key, flags[key]);
+      }
+      if (flags["hide-nsfw"] !== undefined) params.set("hideNsfw", flags["hide-nsfw"]);
+      if (flags["application-id"] !== undefined) params.set("applicationId", flags["application-id"]);
+      const qs = params.size ? `?${params}` : "";
       return out(await call("GET", `/briefs/${args[1]}/applications${qs}`), (d) => {
         if (!d.applications.length) return console.log("No applications.");
         for (const a of d.applications) {
-          const who = a.creator?.xHandle ? `@${a.creator.xHandle}` : (a.creator?.name ?? "");
+          const handle = a.creator?.[(a.network ?? "x") + "Handle"];
+          const who = handle ? `@${handle}` : (a.creator?.name ?? "");
           console.log(`${a.id}  ${a.status.padEnd(9)} ${usd(a.proposedPriceUsd).padStart(7)}  ${who.padEnd(18)} ${a.note ?? ""}`);
         }
+        if (d.hasMore) console.log(`Of ${d.total} matching applications, continue with --offset ${d.nextOffset}`);
       });
     }
     if (sub === "accept" && args[1] && args[2]) {
@@ -677,11 +697,11 @@ const commands = {
         console.log(`✓ ${d.drafted} offer${d.drafted === 1 ? "" : "s"} drafted from the brief${d.failed ? `, ${d.failed} skipped` : ""}${d.approved ? `; sent ${d.approved.approved}, waiting for funding ${d.approved.awaitingFunding}` : " (review: transformer drafts list)"}`);
       });
     }
-    die('usage: transformer briefs list | create --title … --url … [--open] [--type single_post|launch_package] [--launch-date YYYY-MM-DD] [--window-hours 24] [--budget 1500] [--target-creators 5] [--receives 200] [--points "a|b"] [--avoid "…"] [--deadline 2026-11-15] | show|edit|close <id> | applications <briefId> [--status pending] | accept <briefId> <applicationId> [--acknowledge-binding] | decline <briefId> <applicationId> | send <id> --creators @a,@b [--approve]   (brand)');
+    die('usage: transformer briefs list [--q text] [--type single_post|launch_package] [--sort newest] [--limit 50] [--offset 0] | create --title … --url … [--open] [--type single_post|launch_package] [--launch-date YYYY-MM-DD] [--window-hours 24] [--budget 1500] [--target-creators 5] [--receives 200] [--points "a|b"] [--avoid "…"] [--deadline 2026-11-15] | show|edit|close <id> | applications <briefId> [--hide-nsfw 0|1] [--status pending] [--network x] [--q text] [--sort newest] [--limit 50] [--offset 0] | accept <briefId> <applicationId> [--acknowledge-binding] | decline <briefId> <applicationId> | send <id> --creators @a,@b [--approve]   (brand)');
   },
   async deals() {
     const sub = args[0] || "list";
-    if (sub === "list") return out(await call("GET", `/deals${flags.status ? `?status=${flags.status}` : ""}`), (d) =>
+    if (sub === "list") return pageOut(await call("GET", `/deals${listQuery(["status"])}`), (d) =>
       d.deals.length ? d.deals.forEach((x) => console.log(`${x.id}  ${x.dealStatus.padEnd(9)} next: ${String(x.nextStep ?? "-").padEnd(8)} ${x.dueAt ? `due ${x.dueAt.slice(0, 10)}  ` : ""}${x.title}  ${x.link ?? ""}`)) : console.log("No deals yet. Accept an offer first."));
     if (sub === "show" && args[1]) return out(await call("GET", `/deals/${args[1]}`), ({ deal: x }) => {
       console.log(`${x.title}  [${x.dealStatus}]${x.dueAt ? `  due ${x.dueAt.slice(0, 10)}` : ""}\n  your link: ${x.link}`);
@@ -755,6 +775,10 @@ const commands = {
   // House accounts (admin keys): NBV's own X accounts and their post queue. A signed-in admin approves every post.
   async social() {
     const sub = args[0] || "accounts";
+    if (sub === "show" && args.length === 1) return out(await call("GET", "/social"), (d) => (d.accounts.length ? d.accounts.forEach(networkCard) : console.log("No networks connected. Connect X from the dashboard.")));
+    if (sub === "sync" && (args.length > 2 || (args[1] && !/^[a-z]+$/.test(args[1]))))
+      die("usage: transformer social sync [network]");
+    if (sub === "sync") return out(await call("POST", `/social/${args[1] || "x"}/sync`), (d) => { console.log(d.synced ? "✓ synced" : "= synced in the last 10 minutes; showing stored data"); networkCard(d.account); });
     const line = (p) => `${p.id}  ${p.status.padEnd(9)} ${String(p.scheduledAt ?? p.suggestedAt ?? "").slice(0, 16).padEnd(16)} ${String(p.length).padStart(3)}${p.thread.length ? ` +${p.thread.length}` : "   "}  ${p.text.replace(/\s+/g, " ").slice(0, 70)}${p.tweetUrl ? `  ${p.tweetUrl}` : ""}`;
     const draftBody = async () => {
       const b = { text: flags.text, thread: flags.thread ? String(flags.thread).split("|").map((x) => x.trim()).filter(Boolean) : undefined, sourceUrl: flags.source, suggestedAt: flags.at, externalKey: flags.key, note: flags.note, imageAlt: flags.alt };
@@ -811,6 +835,17 @@ const commands = {
     });
   },
   async posts() {
+    // A list or a persona edit must never start generation, even with stray flags.
+    if (Object.hasOwn(flags, "creator")) {
+      const creators = rest.flatMap((v,i) => v === "--creator" ? [rest[i+1]] : []);
+      if (args.length || flags.persona || flags.status || creators.some(c => !c?.trim() || c.startsWith("-")))
+        die("usage: transformer posts --creator <profileId|@handle> [--creator …] [--url https://…] [--previous <draft>]");
+      const items = creators.map((c) => (/^[0-9a-f-]{36}$/i.test(c) ? { profileId: c } : { creator: c }));
+      return out(await call("POST", "/post-drafts", { items, ...(flags.url ? { url: flags.url } : {}), ...(flags.previous ? { previous: flags.previous } : {}) }), (d) => {
+        d.drafts.forEach((x, i) => console.log(`${creators[i]}:\n${x.text}\n`));
+        console.log(`cost $${d.costUsd}`);
+      });
+    }
     const sub = args[0] || "list";
     const line = (p) => `${p.id}  ${p.status.padEnd(10)} ${p.kind.padEnd(7)} ${p.offerId ? "deal " : "     "}${p.caption.slice(0, 70)}`;
     if (sub === "list") return out(await call("GET", `/persona-posts?${new URLSearchParams({ ...(flags.persona && { personaId: flags.persona }), ...(flags.status && { status: flags.status }) })}`), (d) => (d.posts.length ? d.posts.forEach((p) => console.log(line(p))) : console.log("No posts.")));
@@ -890,12 +925,29 @@ const commands = {
   },
   async drafts() {
     const sub = args[0] || "list";
-    const draftLine = (d) => `${d.offerId}  ${(d.handle ?? "").padEnd(18)} ${String(d.followers ?? "?").padStart(9)} ${String(d.tier ?? "").padEnd(10)} ${usd(d.payoutUsd).padStart(6)} → creator ${usd(d.creatorEarnsUsd)}${d.needsPayout ? "  (set payout)" : ""}`;
-    if (sub === "list") return out(await call("GET", `/drafts${flags.batch ? `?batchId=${flags.batch}` : ""}`), (d) => {
-      if (!d.drafts.length) return console.log("No drafts.");
+    const draftLine = (d) => `${d.offerId}${d.draftRevision ? "  --revision " + d.draftRevision : ""}  ${(d.handle ?? "").padEnd(18)} ${String(d.followers ?? "?").padStart(9)} ${String(d.tier ?? "").padEnd(10)} ${usd(d.payoutUsd).padStart(6)} → creator ${usd(d.creatorEarnsUsd)}${d.needsPayout ? "  (set payout)" : ""}`;
+    if (sub === "list") return out(await call("GET", `/drafts${flags.batch ? `?batchId=${encodeURIComponent(flags.batch)}` : flags["hide-nsfw"] ? `?hideNsfw=${encodeURIComponent(flags["hide-nsfw"])}` : ""}`), (d) => {
+      for (const c of d.compositions ?? []) {
+        const pending = c.document.lines.filter(line => !Object.hasOwn(c.sent, line.lineId)).length;
+        console.log(`${c.id}  unfinished · revision ${c.revision} · ${pending} unsent`);
+      }
+      if (!d.drafts.length) return d.compositions?.length ? undefined : console.log("No drafts.");
       for (const x of d.drafts) { console.log(draftLine(x)); if (x.reason) console.log(`    why: ${x.reason}`); console.log(`    pitch: ${x.pitchText}`); }
+      if (d.draftRevision) console.log("Batch --revision " + d.draftRevision);
       console.log(`${d.count} drafts · ${usd(d.totalPayoutUsd)} total`);
     });
+    if (["save", "show", "remove"].includes(sub)) {
+      const id = args[1];
+      if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id ?? "")) die("Provide a stable draft UUID.");
+      const path = `/drafts/compositions/${id}`;
+      if (sub === "show") return out(await call("GET", path), d => console.log(JSON.stringify(d.composition, null, 2)));
+      const revision = Number(flags.revision);
+      if (!Number.isSafeInteger(revision) || revision < (sub === "save" ? 0 : 1)) die("Provide --revision (0 for a new draft).");
+      if (sub === "remove") return out(await call("DELETE", path + "?revision=" + revision), () => console.log("Draft discarded."));
+      if (!flags.file) die("Provide --file with a JSON draft document.");
+      const document = JSON.parse(readFileSync(flags.file, "utf8"));
+      return out(await call("PUT", path, { revision, document }), d => console.log(`Saved ${d.composition.id} revision ${d.composition.revision}. Nothing sent.`));
+    }
     if (sub === "create") {
       if (!flags.creators) die("usage: transformer drafts create --creators @a,@b [--template <id>] [--url …] [--title …] [--creator-amount 80 | --brand-total 100 | --payout 100] [--label …]");
       const draftPriceCount = [flags["creator-amount"], flags["brand-total"], flags.payout].filter((v) => v !== undefined).length;
@@ -910,21 +962,34 @@ const commands = {
         console.log(`✓ batch "${d.batch.label}" (${d.batch.id}): ${d.drafted} drafted, ${d.failed} skipped`);
         for (const r of d.results.filter((r) => !r.ok)) console.log(`  ${r.creator.padEnd(20)} ✗ ${r.error}`);
         for (const x of d.drafts) console.log(`  ${draftLine(x)}`);
-        console.log("  → review, then: transformer drafts approve --batch " + d.batch.id);
+        console.log("  → review, then: transformer drafts approve --batch " + d.batch.id + " --revision " + d.draftRevision);
       });
     }
     if (sub === "edit" && args[1]) {
+      if (args.length !== 2 || rest.some(x => x.startsWith("--revision=")) ||
+          rest.filter(x => x === "--revision").length !== 1 || !/^[a-f0-9]{64}$/.test(flags.revision))
+        die("Review drafts list first, then use --revision <draftRevision> to edit one draft.");
       const editPriceCount = [flags["creator-amount"], flags["brand-total"], flags.payout].filter((v) => v !== undefined).length;
       if (editPriceCount > 1) die("use only one of --creator-amount, --brand-total, or --payout");
       return out(await call("PATCH", `/drafts/${args[1]}`, {
         ...(flags["creator-amount"] !== undefined ? { creatorAmountUsd: Number(flags["creator-amount"]) } : {}),
         ...(flags["brand-total"] !== undefined ? { brandTotalUsd: Number(flags["brand-total"]) } : {}),
         ...(flags.payout !== undefined ? { payoutUsd: Number(flags.payout) } : {}),
-        pitchText: flags.pitch, title: flags.title, brief: flags.brief,
+        expectedRevision: flags.revision, pitchText: flags.pitch, title: flags.title, brief: flags.brief,
       }), (d) => console.log(draftLine(d.draft ?? { ...d.offer, offerId: d.offer?.id })));
     }
     if (sub === "approve" || sub === "discard") {
       const body = flags.batch ? { batchId: flags.batch } : { offerIds: args.slice(1) };
+      if (rest.some(x => /^--(batch|revision)=/.test(x)))
+        die("Use --batch <id> or --revision <draftRevision> with a space before the value.");
+      if (flags.batch !== undefined && (!flags.batch || flags.batch === "true" || args.length !== 1 || rest.filter(x => x === "--batch").length > 1))
+        die("Choose offer IDs or one --batch <id>, never both.");
+      const revisions = String(flags.revision ?? "").split(",");
+      if (rest.filter(x => x === "--revision").length !== 1 || revisions.length !== (flags.batch ? 1 : args.length - 1)
+          || revisions.some(v => !/^[a-f0-9]{64}$/.test(v)))
+        die("Review drafts list first. Use --revision followed by one batch revision or comma-separated revisions in offer ID order.");
+      if (revisions.length === 1) body.expectedRevision = revisions[0];
+      else body.expectedRevisions = revisions;
       if (!flags.batch && !args[1]) die(`usage: transformer drafts ${sub} <offer-id…> | --batch <id>`);
       return out(await call("POST", `/drafts/${sub}`, body), (d) => {
         if (sub === "discard") return console.log(`✓ discarded ${d.discarded}`);
@@ -1008,8 +1073,8 @@ const commands = {
                 [--topics ai_agents,mcp] [--brand-fit devtools] [--tone technical]   (sort match: best fit on audience profiles)
                                 find creators on Transformer by their verified X account (brand)
   creator <workspace-id>        one creator's X account, engagement and recent posts
-  social [show]                 this creator's connected X account and stats (creator)
-  social sync                   re-import profile, stats and recent posts from X now (creator)
+  social show                   this creator's connected X account and stats (creator)
+  social sync [network]         refresh connected account data (creator, default X)
   accounts [list]               connected X accounts, primary, earned (creator)
   accounts add x <handle>       get a TX-XXXXXX code to put in your X bio (or connect with Sign in with X)
   accounts verify x <id>        check the code and connect the account
@@ -1025,9 +1090,12 @@ const commands = {
   profile list | hide | remove  show in / hide from / delete from the directory (creator)
   profile set [--headline …] [--niches ai,devtools] [--post 250] [--thread none] [--video 900] [--open false]
   offers list [--status sent]   offers sent (brand) or received (creator)
+    offers list/status: [--stage finished] [--declined-by brand] (brand counter decisions only)
+    offers list/status and briefs show: [--hide-nsfw 1] (brand only, default shows all offers)
+    offers list/status, briefs show and deals list: [--q title] [--network x] [--sort oldest|newest|title_asc|title_desc] [--limit 50] [--offset 0]
   offers create --creator @jane --url https://… --creator-amount 50 [--brand-total 62.5 | --payout 62.5] [--network x|linkedin] [--deliverable post|thread|video]
                 [--quantity 1] [--title …] [--brief …] [--commission 10] [--template <id>] [--acknowledge-binding] [--accept-usual-price] [--allow-ai]
-  launch list | show <briefId>  your coordinated launch packages (brand)
+  launch list | show <briefId> [--limit N --offset N]  your coordinated launch packages (brand)
   launch create --title "…" --url https://… --launch-date YYYY-MM-DD --creators @a,https://linkedin.com/in/b
                 [--window-hours 24] [--creator-amount 200 | --brand-total 250 | --price 250] [--open] [--brief <id>] [--acknowledge-binding] [--accept-usual-price]
                                 coordinate X and LinkedIn creators for one launch window (brand)
@@ -1040,14 +1108,19 @@ const commands = {
                                 one offer + invite link per creator (brand)
   drafts create --creators @a,@b [--template <id>] [--payout 100] [--label …]
                                 draft offers priced by follower tier (brand); nothing is sent
-  drafts list [--batch <id>]    review queue with pitch texts
-  drafts edit <id> [--payout 150] [--pitch "…"]
-  drafts approve <id…> | --batch <id>   go live; prints invite link + pitch to paste in X DMs
-  drafts discard <id…> | --batch <id>
+  drafts list [--batch <id>]    unfinished work and the review queue
+  drafts save <uuid> --revision 0 --file document.json    use current revision to edit
+  drafts show <uuid> | drafts remove <uuid> --revision N
+  For a reviewed single offer add --composition <uuid> --line <lineId> --revision N
+  and optionally --video-brief terms.json. Check drafts show after an uncertain send.
+  drafts edit <id> --revision <draftRevision> [--payout 150] [--pitch "…"]
+  drafts approve <id…> | --batch <id>   requires --revision <draftRevision> (comma-separated in ID order for several)
+  drafts discard <id…> | --batch <id>   requires --revision as above
   pricing                       follower tiers and pitch template (brand)
+  briefs list [--q text] [--type single_post|launch_package] [--sort newest] [--limit 50] [--offset 0]
   briefs list | create --title … --url … [--open] [--type single_post|launch_package] [--launch-date YYYY-MM-DD] [--window-hours 24] [--budget 1500] [--target-creators 5] [--receives 200]
   briefs show|edit|close <id> | send <id> --creators @a,@b [--approve]   (brand)
-  briefs applications <briefId> [--status pending] | accept <briefId> <applicationId> [--acknowledge-binding] | decline <briefId> <applicationId>   (brand)
+  briefs applications <briefId> [--hide-nsfw 0|1] [--status pending] [--network x] [--q text] [--sort newest] [--limit 50] [--offset 0] | accept <briefId> <applicationId> [--acknowledge-binding] | decline <briefId> <applicationId>   (brand)
   deals list | show <id> | submit <id> <x-post-url>   (creator: offers you accepted)
   templates list | save --name … --title … --url … [--payout …] | delete <id>   (no --payout: follower tiers)
   funnel [--batch <id>]         invite funnel: sent → viewed → signed in → accepted → posted → paid
@@ -1074,7 +1147,7 @@ const commands = {
   gen <personaId> image|video|talking [--offer <id>] [--prompt "…"] [--seconds 5]   generate a post (async; waits)
   posts list [--persona <id>] [--status in_review] | submit <id> | caption <id> "…" | pack <id> [--out ./out]
                                 a person approves in the dashboard (agents can't); then post natively and submit the URL
-  social accounts | queue <@acct> | draft <@acct> --text "…" [--thread "a|b"] [--image f] [--source url] [--at iso] [--key id] | import <@acct> file.json
+  social accounts (default) | queue <@acct> | draft <@acct> --text "…" [--thread "a|b"] [--image f] [--source url] [--at iso] [--key id] | import <@acct> file.json
                                 house accounts' post queue (admin keys); a signed-in admin approves each post
   spend | prices                AI generation spend vs this month's allowance | what each item costs
   conversions report --click <tf_click> --amount 49 --order A-1001   (brand)
