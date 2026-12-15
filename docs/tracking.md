@@ -4,12 +4,12 @@ Every offer has a tracked `/r/…` link. When a visitor clicks it, Transformer s
 
 ### The Transformer pixel
 
-Paste this on every page of your site, before `</head>`. Keep the first line: it lets you call `tf(…)` before the script has loaded. Your real brand id and a ready-made copy are on **Tracking** (in your brand menu), or ask an agent with the `tracking_snippet` MCP tool.
+Paste this on every page of your site, before `</head>`. Keep the first line: it lets you call `tf(…)` before the script has loaded. Your real brand id and a ready-made copy are on **Tracking** (under Offers or Campaigns), or ask an agent with the `tracking_snippet` MCP tool.
 
 every page (HTML)
 
 ```
-<!-- Every page, before </head>. Your real brand id is on Tracking (in your brand menu). -->
+<!-- Every page, before </head>. Your real brand id is on Tracking (under Offers or Campaigns). -->
 <script>window.tf=window.tf||function(){(window.tf.q=window.tf.q||[]).push(arguments)};</script>
 <script async src="https://transformer.gg/t.js" data-brand="YOUR_BRAND_ID"></script>
 ```
@@ -28,7 +28,7 @@ tf("track", "StartedTrial"); // your own event name
 - Standard events: `PageView`, `SignUp`, `Lead`, `AddToCart`, `Purchase`. Or your own name (letters, digits and `_`, up to 40 characters).
 - Limits: up to 50 events per tracked click per day, up to 50 custom event names per brand, 4 KB per event, and a daily cap on events from visitors who didn't come through a creator's link.
 - Send an `orderId` with sign-ups and purchases. The same order sent twice (by the pixel, your server or both) counts once, and your server's copy wins.
-- Watch them arrive on **Tracking** (in your brand menu): your last events, live, and counts for the last 24 hours.
+- Watch them arrive on **Tracking** (under Offers or Campaigns): your last events, live, and counts for the last 24 hours.
 
 The pixel never moves money: anyone can send browser events. Commission sales are paid only from conversions your server reports (below). Purchase values the pixel alone reports are shown apart, as not confirmed.
 
