@@ -58,6 +58,11 @@ Brands can run sponsorships on Transformer in three ways. Single posts and launc
 ## What's new
 
 - [What's new](https://transformer.gg/whats-new.md): every shipped feature, newest first
+- [Delete or leave a brand from Settings](https://transformer.gg/whats-new/delete-or-leave-a-brand.md): Transformer now has a Workspaces tab in Settings and a Brand settings page where owners can delete a brand and teammates can leave one, even if it's your only workspace.
+- [Send offer links wherever you want](https://transformer.gg/whats-new/offer-links-go-anywhere.md): The offer editor on Transformer now has a Destination URL field, so an offer's tracked link can go to any public web page, like an App Store listing, not just your homepage.
+- [Show only creators on Transformer](https://transformer.gg/whats-new/on-transformer-filter.md): Suggested and Browse creators on Transformer now have an On Transformer checkbox, and members carry a compact On badge.
+- [Top posts from every network and cleaner audience locations](https://transformer.gg/whats-new/top-posts-and-audience-locations.md): Creator Analytics on Transformer now shows top posts from each connected network, and audience locations leave out entries that aren't places.
+- [Your brand icon shows up right away](https://transformer.gg/whats-new/brand-icon-right-away.md): When you add a brand on Transformer, its icon is now fetched from your website as soon as the brand is created and appears in the sidebar and switcher without a reload.
 - [Prepare Launch Day offers and send them later](https://transformer.gg/whats-new/launch-day-offer-review.md): On Transformer, you can schedule a Launch Day in Eastern time and save X offers for review before sending.
 - [Revisit your application after a brief closes](https://transformer.gg/whats-new/closed-brief-applications.md): On Transformer, you can reopen a pending or accepted application after the brand stops taking applications.
 - [Set up USDC on Solana payouts directly from Earnings](https://transformer.gg/whats-new/usdc-solana-payout-setup.md): On Transformer, creators can now open USDC on Solana setup directly from Earnings and payout settings without going through Stripe.
@@ -73,11 +78,6 @@ Brands can run sponsorships on Transformer in three ways. Single posts and launc
 - [Review the total before accepting an application](https://transformer.gg/whats-new/review-application-terms.md): You can check a campaign application’s terms and total before you commit on Transformer.
 - [See results for one campaign at a time](https://transformer.gg/whats-new/campaign-post-totals.md): The Posts section on Transformer now shows totals for the campaign you opened.
 - [See the right creator account on Posted](https://transformer.gg/whats-new/posted-creator-accounts.md): Transformer now matches the name and photo on Posted to the account used for the offer.
-- [See which creators your brand has already invited](https://transformer.gg/whats-new/creator-invitation-filters.md): Browse and Suggested now let you filter creators by their status on Transformer.
-- [Book two videos with the same creator on each network](https://transformer.gg/whats-new/separate-video-offers.md): On Transformer, you can have two TikTok video offers and two Instagram Reel offers open with the same creator at once.
-- [Email opt-outs now cover queued deal notices](https://transformer.gg/whats-new/deal-email-opt-outs.md): Transformer checks your contact preferences again just before sending a deal email, including when it retries a delivery.
-- [See Instagram and TikTok accounts on creator profiles](https://transformer.gg/whats-new/social-accounts-on-profiles.md): Public creator profiles on Transformer now show connected Instagram and TikTok accounts under the creator’s name.
-- [Switch languages from the page footer](https://transformer.gg/whats-new/language-links-and-titles.md): The footer on translated Transformer pages now links directly to each available language version.
 
 ## Languages
 
@@ -152,7 +152,7 @@ The site is available in 21 languages: English, Spanish, French, Japanese, Portu
 - [CreatorIQ pricing in 2026: what it costs and what drives the price](https://transformer.gg/blog/creatoriq-pricing.md): CreatorIQ costs a median of about $39,250 a year, with a range of about $30,000–$59,500 (Vendr buyer data)
 - [How to choose an influencer marketing platform and social network: types, costs, free options](https://transformer.gg/blog/how-to-choose-an-influencer-marketing-platform.md): Influencer marketing platforms range from free plans and pay-per-post marketplaces to $30,000+ a year…
 - [How to find and vet influencers (plus 15 interview questions to ask before hiring)](https://transformer.gg/blog/how-to-find-and-vet-influencers.md): Find influencers your customers follow, vet them on audience fit, reach, engagement and disclosure, and use…
-- [How to start as a UGC creator and find paid work](https://transformer.gg/blog/ugc-creator-guide.md): Learn what to charge for UGC, how to film a faceless product demo and when to withdraw a pending application
+- [How to start as a UGC creator, from demos to paid work](https://transformer.gg/blog/ugc-creator-guide.md): Plan a faceless app or service demo with a sample script, build a UGC portfolio and price your first video…
 - [How do content creators make money? Getting paid to promote brands on X](https://transformer.gg/blog/how-creators-make-money-on-x.md): Creators earn from platform payouts, brand deals, affiliate links, products and subscriptions
 - [How to run an influencer campaign on X, step by step](https://transformer.gg/blog/how-to-run-an-influencer-campaign-on-x.md): Set one goal, define who you need to reach, shortlist creators those people follow, write a short ask, set…
 - [Which platform pays creators the most? Pay per 1,000 views, CPM vs RPM, and likes (2026)](https://transformer.gg/blog/do-creators-get-paid-per-1000-views.md): YouTube long-form pays most per view: about $2–$12 per 1,000 views ($2,000–$12,000 per million)
@@ -163,7 +163,7 @@ The site is available in 21 languages: English, Spanish, French, Japanese, Portu
 - [Influencer usage rights explained: ownership, paid ads, whitelisting and what to charge](https://transformer.gg/blog/influencer-usage-rights.md): Paying for a post doesn't buy the content
 - [Is this sponsorship offer legit? How creators spot fake brand deals](https://transformer.gg/blog/is-this-sponsorship-offer-legit.md): Fake brand deals ask you to pay first, buy the product, hand over bank details, or move fast before you can…
 - [How to reach out to influencers: message templates that get replies](https://transformer.gg/blog/how-to-reach-out-to-influencers.md): Lead with why you picked them, say what you're offering and what it pays, and make yes easy
-- [Is a few hundred followers a micro-influencer? Nano and micro creators on X](https://transformer.gg/blog/micro-influencers-on-x.md): No
+- [Influencer tiers on X, from nano to mega](https://transformer.gg/blog/micro-influencers-on-x.md): See where a few hundred, 250,000 or a million followers put a creator on X
 - [How many followers do you need to make money? Brand deals and platform payouts](https://transformer.gg/blog/how-many-followers-for-brand-deals.md): Brand deals have no minimum: nano creators with 1,000–10,000 followers get paid
 - [Best influencer marketing platforms for developer tools and B2B SaaS (2026)](https://transformer.gg/blog/best-influencer-platforms-for-developer-tools.md): Which creator-marketing platforms fit developer tools, AI startups and B2B SaaS, grouped by job
 - [How sponsorship payouts work on Transformer: how platforms pay creators, creator-net pricing, referral bonus, and tax forms](https://transformer.gg/blog/how-sponsorship-payouts-work.md): How platforms pay creators, and how Transformer payouts work: you set your rate and receive all of it
